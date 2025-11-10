@@ -1,0 +1,8 @@
+/* minimal AOS styles for basic animations */
+.aos-init { opacity: 0; }
+.aos-animate { opacity: 1; transform: none !important; }
+/* optional named animations (for graceful fallback) */
+[data-aos="fade-up"] { transform: translateY(20px); }
+[data-aos="fade-left"] { transform: translateX(20px); }
+[data-aos="fade-right"] { transform: translateX(-20px); }
+[data-aos="zoom-in"] { transform: scale(0.96); }

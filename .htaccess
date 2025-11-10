@@ -1,0 +1,55 @@
+# Enable rewrite engine
+RewriteEngine On
+
+# Disable directory browsing
+Options -Indexes
+
+# Remove .php extension from URLs
+RewriteCond %{REQUEST_FILENAME} !-d
+RewriteCond %{REQUEST_FILENAME}.php -f
+RewriteRule ^(.*)$ $1.php [L]
+
+# Handle process- URLs
+RewriteRule ^process-volunteer$ process_volunteer.php [L]
+RewriteRule ^process-training$ process-training.php [L]
+RewriteRule ^process-donation$ process_donation.php [L]
+RewriteRule ^process-partnership$ process_partnership.php [L]
+RewriteRule ^process-contact$ process-contact.php [L]
+
+# Protect against XSS and related headers (if mod_headers is available)
+<IfModule mod_headers.c>
+    Header set X-XSS-Protection "1; mode=block"
+    Header set X-Frame-Options "SAMEORIGIN"
+    Header set X-Content-Type-Options "nosniff"
+    Header set Referrer-Policy "same-origin"
+    # Consider enabling CSP in the future for stricter protection
+    # Header set Content-Security-Policy "default-src 'self'"
+</IfModule>
+
+# Allow access to common static file types (Apache 2.4 syntax)
+<FilesMatch "\.(css|js|png|jpg|jpeg|gif|ico|svg|woff|woff2|ttf|eot)$">
+    Require all granted
+</FilesMatch>
+
+# PHP error handling (only if allowed by server config)
+php_flag display_errors On
+php_value error_reporting E_ALL
+
+# Protect sensitive include/config files
+<Files "includes/config.php">
+    Require all denied
+</Files>
+
+# Block access to backup/config files and editor swap files
+<FilesMatch "^.*\.(bak|config|sql|fla|ini|log|sh|inc|swp|dist)$|.*~$">
+    Require all denied
+</FilesMatch>
+
+# If you need to restrict access to .php files in specific folders, add Location or Directory blocks in the Apache config.
+
+# Custom error pages (ensure these files exist or comment out if not present)
+ErrorDocument 400 /errors/400.php
+ErrorDocument 401 /errors/401.php
+ErrorDocument 403 /errors/403.php
+ErrorDocument 404 /errors/404.php
+ErrorDocument 500 /errors/500.php

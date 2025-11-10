@@ -1,0 +1,57 @@
+#google-map {
+    border: 2px solid var(--yellow);
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.footer {
+    background-color: var(--dark-green);
+    color: white;
+    padding: 60px 0 30px;
+}
+
+.footer h4 {
+    color: var(--yellow);
+    margin-bottom: 20px;
+    font-weight: bold;
+}
+
+.footer-links {
+    list-style: none;
+    padding: 0;
+}
+
+.footer-links li {
+    margin-bottom: 10px;
+}
+
+.footer-links a {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.footer-links a:hover {
+    color: var(--yellow);
+}
+
+.social-links {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.social-link {
+    color: white;
+    text-decoration: none;
+    transition: color 0.3s ease;
+}
+
+.social-link:hover {
+    color: var(--yellow);
+}
+
+.footer i {
+    margin-right: 8px;
+    width: 20px;
+    text-align: center;
+}
